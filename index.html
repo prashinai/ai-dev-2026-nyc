@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Dev NYC 2026 Notes</title>
+<meta name="description" content="Field notes from AI Dev NYC 2026: workshops, talks, and tools to try.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a practitioner's field notebook, clear and calm, no hype.
+   IDEA: a conference pass + photo contact sheet of the slides.
+   PICTURE: a fanned stack of the actual slide photos in the hero.
+   COLOUR and TYPE: deep green ground (the venue screens were green), lime-white, coral accent; Inter Tight + Inter.
+   LAYOUT: hero, sticky section links, workshop rows (text | photo strip), talk grid, expo, tools table. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#11211d,#e6eee9);--mute:light-dark(#566660,#9fb0a9);--line:light-dark(#dfe6e2,#24312c);--panel:light-dark(#f4f7f5,#15201c);--green:#00463c;--lime:#e6f5c8;--coral:light-dark(#d9452f,#ff7b66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--green);color:var(--lime)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pass{font-size:14px;letter-spacing:.02em;opacity:.85;margin:0 0 14px}
+.hero h1{font-size:clamp(38px,6vw,64px);color:#fff}
+.hero p.lede{font-size:17px;max-width:34em;margin:18px 0 26px;color:var(--lime)}
+.stats{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid #ffffff33;margin:0;padding:0;list-style:none}
+.stats li{padding:14px 22px 0 0;margin-right:22px}
+.stats b{display:block;font:700 clamp(28px,4vw,38px)/1 "Inter Tight",sans-serif;color:#fff}
+.stats span{font-size:14px}
+.fan{position:relative;aspect-ratio:4/3.3}
+.fan img{position:absolute;width:62%;aspect-ratio:4/3;object-fit:cover;border:6px solid #fff;border-radius:4px;box-shadow:0 18px 40px #0007}
+.fan img:nth-child(1){left:0;top:6%;transform:rotate(-6deg)}
+.fan img:nth-child(2){right:0;top:0;transform:rotate(4deg)}
+.fan img:nth-child(3){left:10%;bottom:0;transform:rotate(3deg)}
+.fan img:nth-child(4){right:4%;bottom:6%;transform:rotate(-3deg)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.fan{max-width:520px;width:100%}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <p class="pass">DeepLearning.AI · AI Dev 26 x NYC · December 1–2, 2026</p>
+      <h1>What I saw at AI Dev NYC 2026</h1>
+      <p class="lede">Notes and photos from two days of hands-on workshops and talks on agent harnesses, evals, observability, inference and spec-driven coding, plus the tools I want to try next.</p>
+      <ul class="stats" id="stats"></ul>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <img src="images/ws-harness-leaderboard.jpg" alt="">
+      <img src="images/ws-pctx-avp.jpg" alt="">
+      <img src="images/talk-hidden-door-evals.jpg" alt="">
+      <img src="images/ws-elastic-title.jpg" alt="">
+    </div>
+  </div>
+</header>
+
+<style>
+nav.sec{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.sec .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav.sec a{flex:none;padding:14px 12px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute);border-bottom:3px solid transparent}
+nav.sec a:hover,nav.sec a:focus-visible{color:var(--ink);border-color:var(--coral);outline:none}
+</style>
+<nav class="sec" aria-label="Sections"><div class="wrap">
+  <a href="#workshops">Workshops</a><a href="#presentations">Presentations</a><a href="#expo">Expo floor</a><a href="#tools">Tools to check</a>
+</div></nav>
+
+<style>
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(18px,3vw,32px)}
+.sechead h2{font-size:clamp(30px,4vw,44px)}
+.sechead p{margin:0;color:var(--mute);max-width:40em}
+.ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,44px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--line)}
+.org{font-size:14px;font-weight:600;color:var(--coral);margin:0 0 6px}
+.ws h3,.talk h3{font-size:clamp(22px,2.6vw,28px)}
+.who{color:var(--mute);margin:6px 0 0;font-size:15px}
+.blurb{margin:14px 0 10px}
+.pts{margin:0 0 16px;padding-left:1.1em}
+.pts li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;text-decoration:none;background:var(--panel)}
+.chips a.repo{background:var(--green);color:var(--lime);border-color:var(--green)}
+.chips a:hover,.chips a:focus-visible{border-color:var(--coral);outline:none}
+@media(max-width:860px){.ws{grid-template-columns:1fr}}
+</style>
+<style>
+.strip{position:relative}
+.track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.track button{flex:0 0 82%;scroll-snap-align:start;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit;font:inherit}
+.track img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--panel)}
+.track img.tall{object-position:top}
+.track figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.track button:focus-visible img{outline:3px solid var(--coral);outline-offset:2px}
+.nav2{display:flex;gap:8px;margin-top:6px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.nav2 button:hover{border-color:var(--coral)}
+.nav2 span{align-self:center;font-size:13px;color:var(--mute)}
+</style>
+<section class="band" id="workshops"><div class="wrap">
+  <div class="sechead"><h2>Workshops</h2><p>Hands-on sessions, each with a repo you can clone and run. Tap any photo to enlarge it.</p></div>
+  <div id="wsList"></div>
+</div></section>
+
+<style>
+#presentations{background:var(--panel)}
+.talks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,24px)}
+.talk{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.talk .track button{flex-basis:100%}
+.talk .pts{font-size:15px;margin-bottom:4px}
+</style>
+<section class="band" id="presentations"><div class="wrap">
+  <div class="sechead"><h2>Presentations</h2><p>Talks I caught, with the slides I photographed and what stuck with me.</p></div>
+  <div class="talks" id="talkList"></div>
+</div></section>
+
+<style>
+.expo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.expo button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.expo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
+.expo b{display:block;margin-top:8px}
+.expo span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="expo"><div class="wrap">
+  <div class="sechead"><h2>Expo floor and evenings</h2><p>Booths, swag and the opening-night game jam.</p></div>
+  <div class="expo" id="expoList"></div>
+</div></section>
+
+<style>
+#tools{background:var(--green);color:var(--lime)}
+#tools .sechead p{color:var(--lime);opacity:.85}
+#tools h2{color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #ffffff26;vertical-align:top}
+th{font-size:13px;font-weight:600;opacity:.8}
+td a{color:#fff;overflow-wrap:anywhere}
+td:first-child{font-weight:600;color:#fff;white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #ffffff26}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;opacity:.7;font-weight:400}}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="tools"><div class="wrap">
+  <div class="sechead"><h2>Tools to check</h2><p>My follow-up list from the two days.</p></div>
+  <table class="stack"><thead><tr><th>Tool</th><th>What it is</th><th>Link</th></tr></thead><tbody id="toolRows"></tbody></table>
+</div></section>
+
+<footer><div class="wrap">Photos taken at AI Dev NYC 2026. Slides and repos belong to their speakers and authors.</div></footer>
+
+<style>
+dialog{border:0;padding:0;background:#000d;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+dialog::backdrop{background:#000c}
+.lb{display:grid;grid-template-rows:auto 1fr auto;height:100%;padding:12px}
+.lb header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;align-self:center;justify-self:center;min-height:0}
+.lb .ctl{display:flex;justify-content:center;gap:12px;padding-top:10px}
+.lb button{min-width:44px;height:44px;border-radius:22px;border:1px solid #fff6;background:#0008;color:#fff;font:600 15px Inter,sans-serif;padding:0 14px;cursor:pointer}
+.lb p{margin:0;font-size:14px}
+</style>
+<dialog id="lb" aria-label="Photo viewer"><div class="lb">
+  <header><p id="lbCap"></p><button id="lbClose" aria-label="Close">✕</button></header>
+  <img id="lbImg" alt="">
+  <div class="ctl"><button id="lbPrev" aria-label="Previous photo">‹ Prev</button><button id="lbNext" aria-label="Next photo">Next ›</button></div>
+</div></dialog>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gh=r=>['GitHub: '+r,'https://github.com/'+r];
+
+// ---- Edit the content below to update the site ----
+const WORKSHOPS=[
+ {org:'Joel Niklaus',title:'Agent harnesses: which harness should you run your open model in?',
+  blurb:'A swarm evaluation on Terminal-Bench 2.1. The model, weights and reasoning effort stay fixed and only the coding-agent harness changes. Each harness gets three attempts with confidence intervals, and every trajectory is public.',
+  pts:['One command on the laptop starts one Hugging Face Job per harness. The job runs Harbor, gives each trial its own HF Sandbox, and calls GLM-5.3-Flash through the HF router. Results land in a bucket and feed your own leaderboard Space.',
+   'Challenge: measure more harnesses with <code>aidev-lb run --harness …</code>. The list included pi, qwen-code, kimi-code, mini-swe-agent, openclaw, deepseek-harness, claude-code, codex, opencode and hermes.',
+   'Pitfall: on the <code>fix-ocaml-gc</code> task, 27 "passes" came from agents downloading OCaml\'s own source, which already holds the fix. Those runs were counted as fails.',
+   'In the live leaderboard, OpenCode led the overall ranking and several harnesses were statistically tied behind it.'],
+  links:[gh('JoelNiklaus/aidev-harness-workshop'),['Harness Leaderboard','https://joelniklaus-harness-leaderboard.hf.space/']],
+  imgs:[['ws-harness-leaderboard','Harness Leaderboard: overall, performance and cost'],['ws-harness-cloud-job','One cloud job per harness'],['ws-harness-challenge','Challenge 4: measure more harnesses'],['ws-harness-pitfall','Pitfall 1: 27 passes had read the fix online'],['ws-aidev-harness','The workshop repo',1]]},
+ {org:'Elastic',title:'LLM observability 101: observing an AI agent with OpenTelemetry',
+  blurb:'A 40-minute session that ran entirely on your own laptop. A TypeScript AI SDK travel-planner agent is instrumented with OpenLit and OpenTelemetry, and its traces go to Elastic and Prometheus, all running in Docker.',
+  pts:['Why agents need different monitoring: the same prompt takes different paths, every step costs tokens (one planner question meant three LLM calls: plan, answer, judge), tool calls fail quietly, and there are new attack surfaces such as prompt injection and leaks of sensitive information (OWASP LLM01/LLM02).',
+   'Setup: <code>make up</code>, then <code>make doctor</code>. The agent runs on localhost:3000, Kibana on :5601 and Prometheus on :9090.',
+   'By default it uses an offline mock LLM that still makes real tool calls and produces real token counts. Optionally, you can point it at Ollama with qwen3:1.7b on a Mac.'],
+  links:[gh('ericmustin/observing-ai-agents'),['OpenTelemetry','https://opentelemetry.io/'],['Elastic','https://www.elastic.co']],
+  imgs:[['ws-elastic-title','LLM observability 101'],['ws-elastic-get-ready','Get ready: setup and local endpoints'],['talk-elastic-agents','Why agents are different'],['ws-observing-ai-agents','The workshop repo (fork of carlyrichmond/observing-ai-agents)',1]]},
+ {org:'UiPath',title:'Support inbox: a coding agent builds, evals and ships a Maestro workflow',
+  blurb:'"Agents are easy to build; the real world is hard." A coding agent used the uip CLI to build a UiPath Maestro workflow, then evaluated it, fixed it and ran it in production.',
+  pts:['Build: triage incoming emails and create Jira tickets.','Evaluate: find out how the agent performs on real-world email.','Deploy: automated refund approvals.',
+   'Take-home kit: prompts to set up and run the workshop, checkpointed Automate projects, and scripts that seed sample emails. You can run it on a free developer account.'],
+  links:[gh('UiPath-Samples/sample-maestro-support-inbox'),['Workshop kit','https://uipath.ly/aidev-nyc'],['UiPath developers','https://uipath.com/developers'],['UiPath docs','https://docs.uipath.com/']],
+  imgs:[['ws-uipath-build-eval-deploy','Build, evaluate, deploy'],['ws-uipath-your-turn','Automate something tonight'],['ws-maestro-support-inbox','The workshop repo',1]]},
+ {org:'Port of Context',title:'Conway\'s Law meets the agent workforce',
+  blurb:'A comparison of three ways to give an agent context, using a fake company\'s context map: plain tool calls, semantic search, and Code Mode. No API key is needed.',
+  pts:['You need uv, git and the pctx CLI, which runs Code Mode locally. It works on macOS or Linux; on Windows, use WSL.',
+   'The Agent Voyager Project (AVP) is an open-source meta-harness. You define the model, system prompt, MCP servers, skills and allowed built-ins once, and every run is recorded in ATIF.',
+   'The same setup runs on the Claude Agent SDK, Codex, the OpenAI Agents SDK, Gemini CLI, Pi, OpenCode, Deep Agents and Pydantic AI.',
+   'To run it against your company\'s real tools, use <code>pctx login</code>.'],
+  links:[gh('portofcontext/conways-law-meets-the-agent-workforce'),['pctx CLI docs','https://docs.pctx.ai/reference/cli'],['Code Mode (Cloudflare)','https://blog.cloudflare.com/code-mode']],
+  imgs:[['ws-pctx-setup','Set up the workshop'],['ws-pctx-avp','The Agent Voyager Project meta-harness'],['ws-pctx-login','Run this on your company\'s real tools'],['ws-conways-law','The workshop repo',1]]},
+ {org:'JetBrains',title:'Advanced spec-driven development… with a surprise',who:'Paul Everitt (Developer Advocate) and Konstantin Chaika (JetBrains Academy)',
+  blurb:'Write clear specs that give your coding agent the context it needs, so it builds intentional, maintainable software instead of vibe-coded output. The session focused on three skills: directing the workflow, reviewing the work, and communicating and leading.',
+  pts:['Two related short courses from JetBrains and DeepLearning.AI: "Spec-Driven Development with Coding Agents" (beginner) and "AI Coding Workflows: From Cloud to Local" (intermediate).',
+   'The surprise was local models: Satyrn, a home for Python developers to do AI their own way, and DwarfStar (ds4), antirez\'s inference engine in C for running very large open models on your own machine.',
+   'Tools referenced: the superpowers agentic skills framework and the opencode coding agent.'],
+  links:[gh('jetbrains-academy/ai-dev-workshop'),gh('obra/superpowers'),gh('anomalyco/opencode'),['Satyrn','https://satyrn.ai'],['DwarfStar','https://dwarfstar.sh']],
+  imgs:[['jb-speakers','Paul Everitt and Konstantin Chaika'],['jb-courses','The two JetBrains × DeepLearning.AI short courses'],['jb-satyrn','Satyrn: AI Our Way'],['jb-dwarfstar','DwarfStar: giant models on your own machine'],['ws-jetbrains-ai-dev-workshop','The workshop repo',1],['ws-superpowers','obra/superpowers',1],['ws-opencode','anomalyco/opencode',1]]},
+ {org:'Unblocked',title:'Engineering social graph',
+  blurb:'A social graph builder for engineering teams. I starred it to explore later.',
+  pts:[],links:[gh('unblocked/engineering-social-graph')],imgs:[['ws-engineering-social-graph','The repo',1]]},
+ {org:'Agent-Field',title:'CodeAF: an open-source software factory for open models',
+  blurb:'Agent-Field\'s open-source software factory, built around open models. They also had a sticker on the expo floor.',
+  pts:[],links:[gh('Agent-Field/CodeAF'),['agentfield.ai/codeaf','https://agentfield.ai/codeaf']],imgs:[['ws-codeaf','The repo',1]]}
+];
+
+const TALKS=[
+ {org:'Together AI',title:'Polymorphic inference',
+  pts:['Mapping algorithms and architectures to hardware is a hard, critical problem. FlashAttention came from a small Stanford and Together AI team, and a fast H100 version took two years to arrive.',
+   'Over 80% of traffic goes to models released in the last six months, and no two of the top-10 open models share an architecture.',
+   'Request shape varies too: input and output length, requests per second, concurrency and KV-cache hit rate. Writing kernels by hand doesn\'t scale to that.'],
+  links:[['Polymorphic inference','https://www.together.ai/polymorphic-inference']],
+  imgs:[['talk-kernels-hardware','Mapping algorithms to hardware'],['talk-kernels-models','Changing the model changes the computation'],['talk-kernels-traffic','The lifecycle of a token in an inference engine']]},
+ {org:'Tavily',title:'Connecting LLMs to the web, and teaching models to search',
+  pts:['Tavily grounds models with fresh web context: it searches, scores, filters and ranks results.','Post-training for search: SFT learns from a stronger teacher\'s trajectories (think, search, extract, answer), while RL lets the model make many attempts that a grader scores.'],
+  links:[],imgs:[['talk-tavily-web','Tavily connects LLMs to the web'],['talk-tavily-post-training','Post-training teaches a model how to search']]},
+ {org:'Hidden Door',title:'What makes an excellent eval for creative tasks',
+  pts:['Score each artistic quality separately (specificity, motivation, restraint, wit, voice) instead of giving one total.','Anchor scores with human-curated strong and weak examples, and track judge consistency because every judge is biased.','Run cheap deterministic checks first and save LLM judges for taste. Handle infrastructure errors separately from bad writing.'],
+  links:[],imgs:[['talk-hidden-door-evals','Measure the craft, and prove the measurement works']]},
+ {org:'OpenAI Deploy Co',title:'Routing: who chooses the next step?',
+  pts:['Take one message, "I keep getting killed by this character," and route it three ways. A rule-based router matches "killed" and sends it to safety review. An orchestrator model loops through game-data tools. A model classifies the intent in context and code routes it to game help.'],
+  links:[],imgs:[['talk-openai-routing','Three possible paths for the same message']]},
+ {org:'RL infrastructure',title:'Two workloads, two stacks',
+  pts:['Inference engines (vLLM, SGLang, HF Transformers) and training engines (PyTorch FSDP, Megatron-LM, DeepSpeed) are joined by glue, often Ray. The glue handles weight sync, rollout buffers, checkpoints, request routing, GPU scheduling and failure recovery.'],
+  links:[],imgs:[['talk-rl-two-stacks','Two workloads, two stacks']]},
+ {org:'Hiring builders',title:'"What are you building? Show me."',
+  pts:['Why did you build it? How did you build it, and how did you know it worked? What would you do next? What someone chooses to build shows how they decide what to build. PMs should expect this question too.'],
+  links:[],imgs:[['talk-hiring-builders','Hiring builders']]},
+ {org:'Go-to-market agents',title:'What is world-class GTM?',
+  pts:['Four parts: knowledge (who fits, who buys, what they care about), judgment (who to contact, which angle, when), procedure (building a TAM, writing a sequence) and adaptation to positioning and persona.'],
+  links:[],imgs:[['talk-gtm','What is world-class GTM?']]},
+ {org:'Sparta',title:'False completion research',
+  pts:['They closed with their research on agents that report work as done when it isn\'t, and offered 50,000 starter credits.'],
+  links:[['usesparta.co','https://usesparta.co'],['The research','https://usesparta.co/posts/false-completion']],
+  imgs:[['talk-sparta','Start today with 50,000 credits']]}
+];
+
+const EXPO=[
+ ['expo-cognee','Cognee','An open-source memory platform for agents, with a live brain-map demo.'],
+ ['expo-coderabbit','CodeRabbit','AI code review. The booth code AIDEVNYC26 was valid through Jan 31, 2027.'],
+ ['expo-stickers','Sticker haul','CopilotKit, webrouter, agentfield.ai and Unblocked.'],
+ ['event-game-night','Monday Night Game','The opening-night build-a-game jam hosted by Hilary Mason (Hidden Door).']
+];
+
+const TOOLS=[
+ ['pctx','Port of Context CLI; runs Code Mode locally','https://docs.pctx.ai/reference/cli'],
+ ['Code Mode','Cloudflare\'s write-up on having agents write code against APIs','https://blog.cloudflare.com/code-mode'],
+ ['Polymorphic inference','Together AI\'s approach to fast kernels across many model architectures','https://www.together.ai/polymorphic-inference'],
+ ['Open Knowledge Format','An open format for sharing knowledge','https://github.com/open-knowledge-format/open-knowledge-format'],
+ ['Machine Cinema','AI filmmaking community hub','https://hub.machinecinema.ai/home'],
+ ['ElevenLabs','Voice and audio AI','https://elevenlabs.io'],
+ ['UiPath for developers','Maestro, the uip CLI and a free developer account','https://uipath.com/developers'],
+ ['OpenTelemetry','Open standard for traces and metrics','https://opentelemetry.io/'],
+ ['Elastic','Observability for LLM agents','https://www.elastic.co'],
+ ['Harness Leaderboard','Coding-agent harnesses compared on open models','https://joelniklaus-harness-leaderboard.hf.space/'],
+ ['superpowers','Agentic skills framework and development method','https://github.com/obra/superpowers'],
+ ['opencode','Open-source coding agent','https://github.com/anomalyco/opencode'],
+ ['DwarfStar (ds4)','Run giant open models locally','https://dwarfstar.sh'],
+ ['Cognee','Open-source memory for agents','https://cognee.ai'],
+ ['CodeAF','Open-source software factory for open models','https://agentfield.ai/codeaf']
+];
+// ---- End of content ----
+
+// Photo groups for the viewer
+const groups=[];
+const strip=(imgs,cls)=>{
+  const g=groups.push(imgs.map(([f,c])=>({src:'images/'+f+'.jpg',cap:c})))-1;
+  const items=imgs.map(([f,c,tall],i)=>`<button type="button" data-g="${g}" data-i="${i}" aria-label="Enlarge: ${esc(c)}"><figure style="margin:0"><img loading="lazy" class="${tall?'tall':''}" src="images/${esc(f)}.jpg" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure></button>`).join('');
+  const nav=imgs.length>1?`<div class="nav2"><button type="button" data-dir="-1" aria-label="Previous">‹</button><button type="button" data-dir="1" aria-label="Next">›</button><span>${imgs.length} photos</span></div>`:'';
+  return `<div class="strip"><div class="track">${items}</div>${nav}</div>`;
+};
+const chips=l=>l.length?`<div class="chips">${l.map(([t,u])=>`<a ${t.startsWith('GitHub')?'class="repo"':''} href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`:'';
+const pts=p=>p.length?`<ul class="pts">${p.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+
+document.getElementById('wsList').innerHTML=WORKSHOPS.map(w=>`<article class="ws"><div><p class="org">${esc(w.org)}</p><h3>${esc(w.title)}</h3>${w.who?`<p class="who">${esc(w.who)}</p>`:''}<p class="blurb">${esc(w.blurb)}</p>${pts(w.pts)}${chips(w.links)}</div>${strip(w.imgs)}</article>`).join('');
+document.getElementById('talkList').innerHTML=TALKS.map(t=>`<article class="talk">${strip(t.imgs)}<div><p class="org">${esc(t.org)}</p><h3>${esc(t.title)}</h3></div>${pts(t.pts)}${chips(t.links)}</article>`).join('');
+const eg=groups.push(EXPO.map(([f,n])=>({src:'images/'+f+'.jpg',cap:n})))-1;
+document.getElementById('expoList').innerHTML=EXPO.map(([f,n,d],i)=>`<button type="button" data-g="${eg}" data-i="${i}" aria-label="Enlarge: ${esc(n)}"><img loading="lazy" src="images/${esc(f)}.jpg" alt="${esc(n)}"><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
+document.getElementById('toolRows').innerHTML=TOOLS.map(([n,d,u])=>`<tr><td data-l="Tool">${esc(n)}</td><td data-l="What">${esc(d)}</td><td data-l="Link"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></td></tr>`).join('');
+document.getElementById('stats').innerHTML=[[WORKSHOPS.length,'workshops'],[TALKS.length,'talks'],[groups.reduce((a,g)=>a+g.length,0),'photos'],[TOOLS.length,'tools to try']].map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join('');
+
+// Strip arrows
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-dir]');
+  if(d){const t=d.closest('.strip').querySelector('.track');t.scrollBy({left:Math.sign(+d.dataset.dir)*t.clientWidth*.85,behavior:'smooth'});return}
+  const b=e.target.closest('[data-g]');if(b)openLb(+b.dataset.g,+b.dataset.i);
+});
+
+// Viewer
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+let cg=0,ci=0;
+const show=()=>{const p=groups[cg][ci];lbImg.src=p.src;lbImg.alt=p.cap;lbCap.textContent=p.cap+'  ·  '+(ci+1)+' / '+groups[cg].length};
+const step=n=>{ci=(ci+n+groups[cg].length)%groups[cg].length;show()};
+function openLb(g,i){cg=g;ci=i;show();try{lb.showModal()}catch(err){lb.setAttribute('open','')}}
+document.getElementById('lbClose').onclick=()=>lb.close();
+document.getElementById('lbPrev').onclick=()=>step(-1);
+document.getElementById('lbNext').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb'))lb.close()});
+document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+}
+</script>
+</body>
+</html>
