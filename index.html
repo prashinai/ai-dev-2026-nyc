@@ -126,6 +126,10 @@ nav.sec a:hover,nav.sec a:focus-visible{color:var(--ink);border-color:var(--cora
 .expo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block}
 .expo b{display:block;margin-top:8px}
 .expo span{font-size:14px;color:var(--mute)}
+.elinks{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+.elinks li{margin:10px 0}
+.elinks small{display:block;font-size:13px;line-height:1.45;color:var(--mute);margin-top:2px}
+.elinks a{color:var(--coral);font-weight:500}
 </style>
 <section class="band" id="expo"><div class="wrap">
   <div class="sechead"><h2>Expo floor and evenings</h2><p>Booths, swag and the opening-night game jam.</p></div>
@@ -250,9 +254,13 @@ const TALKS=[
 ];
 
 const EXPO=[
- ['expo-cognee','Cognee','An open-source memory platform for agents, with a live brain-map demo.'],
- ['expo-coderabbit','CodeRabbit','AI code review. The booth code AIDEVNYC26 was valid through Jan 31, 2027.'],
- ['expo-stickers','Sticker haul','CopilotKit, webrouter, agentfield.ai and Unblocked.'],
+ ['expo-cognee','Cognee','An open-source memory platform for agents, with a live brain-map demo.',[['cognee.ai','https://cognee.ai','']]],
+ ['expo-coderabbit','CodeRabbit','AI code review. The booth code AIDEVNYC26 was valid through Jan 31, 2027.',[['coderabbit.ai','https://coderabbit.ai','']]],
+ ['expo-stickers','Sticker haul','Four companies, four stickers:',[
+   ['CopilotKit','https://copilotkit.ai','An open-source framework for building in-app AI copilots and agent interfaces, from the team behind the AG-UI protocol.'],
+   ['WebRouter (Nimble)','https://github.com/Nimbleway/webrouter','An open-source standard from New York-based Nimble that gives agents one interface across many web search, extraction and browser APIs, with automatic fallback.'],
+   ['AgentField','https://agentfield.ai','An open-source AI backend and control plane that runs agents as scalable, observable microservices, described as Kubernetes for AI agents.'],
+   ['Unblocked','https://getunblocked.com','A context engine that combines code, docs, issues and team conversations so engineers and coding agents get accurate, permission-aware answers.']]],
  ['event-game-night','Monday Night Game','The opening-night build-a-game jam hosted by Hilary Mason (Hidden Door).']
 ];
 
@@ -289,7 +297,7 @@ const pts=p=>p.length?`<ul class="pts">${p.map(x=>`<li>${x}</li>`).join('')}</ul
 document.getElementById('wsList').innerHTML=WORKSHOPS.map(w=>`<article class="ws"><div><p class="org">${esc(w.org)}</p><h3>${esc(w.title)}</h3>${w.who?`<p class="who">${esc(w.who)}</p>`:''}<p class="blurb">${esc(w.blurb)}</p>${pts(w.pts)}${chips(w.links)}</div>${strip(w.imgs)}</article>`).join('');
 document.getElementById('talkList').innerHTML=TALKS.map(t=>`<article class="talk">${strip(t.imgs)}<div><p class="org">${esc(t.org)}</p><h3>${esc(t.title)}</h3></div>${pts(t.pts)}${chips(t.links)}</article>`).join('');
 const eg=groups.push(EXPO.map(([f,n])=>({src:'images/'+f+'.jpg',cap:n})))-1;
-document.getElementById('expoList').innerHTML=EXPO.map(([f,n,d],i)=>`<button type="button" data-g="${eg}" data-i="${i}" aria-label="Enlarge: ${esc(n)}"><img loading="lazy" src="images/${esc(f)}.jpg" alt="${esc(n)}"><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
+document.getElementById('expoList').innerHTML=EXPO.map(([f,n,d,l],i)=>`<div><button type="button" data-g="${eg}" data-i="${i}" aria-label="Enlarge: ${esc(n)}"><img loading="lazy" src="images/${esc(f)}.jpg" alt="${esc(n)}"><b>${esc(n)}</b><span>${esc(d)}</span></button>${l?`<ul class="elinks">${l.map(([t,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${d?`<small>${esc(d)}</small>`:''}</li>`).join('')}</ul>`:''}</div>`).join('');
 document.getElementById('toolRows').innerHTML=TOOLS.map(([n,d,u])=>`<tr><td data-l="Tool">${esc(n)}</td><td data-l="What">${esc(d)}</td><td data-l="Link"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></td></tr>`).join('');
 document.getElementById('stats').innerHTML=[[WORKSHOPS.length,'workshops'],[TALKS.length,'talks'],[groups.reduce((a,g)=>a+g.length,0),'photos'],[TOOLS.length,'tools to try']].map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join('');
 
