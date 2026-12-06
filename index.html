@@ -241,9 +241,9 @@ const TALKS=[
  {org:'RL infrastructure',title:'Two workloads, two stacks',
   pts:['Inference engines (vLLM, SGLang, HF Transformers) and training engines (PyTorch FSDP, Megatron-LM, DeepSpeed) are joined by glue, often Ray. The glue handles weight sync, rollout buffers, checkpoints, request routing, GPU scheduling and failure recovery.'],
   links:[],imgs:[['talk-rl-two-stacks','Two workloads, two stacks']]},
- {org:'Hiring builders',title:'"What are you building? Show me."',
-  pts:['Why did you build it? How did you build it, and how did you know it worked? What would you do next? What someone chooses to build shows how they decide what to build. PMs should expect this question too.'],
-  links:[],imgs:[['talk-hiring-builders','Hiring builders']]},
+ {org:'JPMorgan Chase',title:'Leading product in the age of AI development',who:'Jeff Tyler, Head of Product, AI Model Training Platforms · Mainstage, Tue Dec 1',
+  pts:['Product management is changing fast in AI development: the talk covered how the role is shifting, why that can be empowering, and what belongs in the new PM toolkit.','On hiring builders, the question is "What are you building? Show me." Why did you build it? How did you build it, and how did you know it worked? What would you do next? What someone chooses to build shows how they decide what to build, so PMs should be ready for it too.'],
+  links:[],imgs:[['talk-hiring-builders','Hiring builders: what are you building? Show me.']]},
  {org:'Go-to-market agents',title:'What is world-class GTM?',
   pts:['Four parts: knowledge (who fits, who buys, what they care about), judgment (who to contact, which angle, when), procedure (building a TAM, writing a sequence) and adaptation to positioning and persona.'],
   links:[],imgs:[['talk-gtm','What is world-class GTM?']]},
@@ -295,7 +295,7 @@ const chips=l=>l.length?`<div class="chips">${l.map(([t,u])=>`<a ${t.startsWith(
 const pts=p=>p.length?`<ul class="pts">${p.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
 
 document.getElementById('wsList').innerHTML=WORKSHOPS.map(w=>`<article class="ws"><div><p class="org">${esc(w.org)}</p><h3>${esc(w.title)}</h3>${w.who?`<p class="who">${esc(w.who)}</p>`:''}<p class="blurb">${esc(w.blurb)}</p>${pts(w.pts)}${chips(w.links)}</div>${strip(w.imgs)}</article>`).join('');
-document.getElementById('talkList').innerHTML=TALKS.map(t=>`<article class="talk">${strip(t.imgs)}<div><p class="org">${esc(t.org)}</p><h3>${esc(t.title)}</h3></div>${pts(t.pts)}${chips(t.links)}</article>`).join('');
+document.getElementById('talkList').innerHTML=TALKS.map(t=>`<article class="talk">${strip(t.imgs)}<div><p class="org">${esc(t.org)}</p><h3>${esc(t.title)}</h3>${t.who?`<p class="who">${esc(t.who)}</p>`:''}</div>${pts(t.pts)}${chips(t.links)}</article>`).join('');
 const eg=groups.push(EXPO.map(([f,n])=>({src:'images/'+f+'.jpg',cap:n})))-1;
 document.getElementById('expoList').innerHTML=EXPO.map(([f,n,d,l],i)=>`<div><button type="button" data-g="${eg}" data-i="${i}" aria-label="Enlarge: ${esc(n)}"><img loading="lazy" src="images/${esc(f)}.jpg" alt="${esc(n)}"><b>${esc(n)}</b><span>${esc(d)}</span></button>${l?`<ul class="elinks">${l.map(([t,u,d])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>${d?`<small>${esc(d)}</small>`:''}</li>`).join('')}</ul>`:''}</div>`).join('');
 document.getElementById('toolRows').innerHTML=TOOLS.map(([n,d,u])=>`<tr><td data-l="Tool">${esc(n)}</td><td data-l="What">${esc(d)}</td><td data-l="Link"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></td></tr>`).join('');
